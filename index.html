@@ -73,12 +73,12 @@ section.view[hidden]{display:none}
 .hero .proof{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);padding:9px 16px;border-radius:14px;font-size:.88rem;font-weight:600;color:var(--fg)}
 .hero .proof::before{content:"";width:8px;height:8px;border-radius:50%;background:#2DB37A}
 .heroimg{position:relative}
-.heroimg .seal{position:absolute;top:-30px;right:-22px;z-index:3;width:138px;height:138px;display:block;text-decoration:none;transform:rotate(-6deg);filter:drop-shadow(0 10px 22px rgba(10,25,40,.28));transition:transform .25s ease}
+.heroimg .seal{position:absolute;top:-44px;right:-30px;z-index:3;width:178px;height:178px;display:block;text-decoration:none;transform:rotate(-6deg);filter:drop-shadow(0 10px 22px rgba(10,25,40,.28));transition:transform .25s ease}
 .heroimg .seal:hover{transform:rotate(0) scale(1.04)}
 .seal svg{width:100%;height:100%;display:block;overflow:visible}
 .seal .arc{font:700 8.4px var(--f-body);letter-spacing:.14em;fill:#E7C877}.seal .arc.bot{letter-spacing:.1em}
 .seal .big{font:800 23px var(--f-display);letter-spacing:-.01em;fill:#FBF4DF}
-@media (max-width:640px){.heroimg .seal{width:108px;height:108px;top:-20px;right:-8px}}
+@media (max-width:640px){.heroimg .seal{width:132px;height:132px;top:-26px;right:-8px}}
 
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
@@ -204,10 +204,11 @@ footer{margin-top:40px;padding-block:28px 40px;display:flex;flex-wrap:wrap;gap:1
           <circle cx="70" cy="70" r="60" fill="none" stroke="url(#sealgold)" stroke-width=".8" stroke-dasharray="1.6 2.2"/>
           <circle cx="70" cy="70" r="40" fill="none" stroke="url(#sealgold)" stroke-width="1.2"/>
           <text class="arc"><textPath href="#sealtop" startOffset="50%" text-anchor="middle">BEWIJS VAN BEKWAAMHEID</textPath></text>
-          <text class="arc bot"><textPath href="#sealbot" startOffset="50%" text-anchor="middle">EU-DRONE-PILOOT</textPath></text>
+          <g id="sealflag" transform="translate(41 112)"><circle r="6" fill="#003399" stroke="url(#sealgold)" stroke-width=".7"/><g fill="#FFCC00"><circle cx="0.00" cy="-3.90" r=".55"/><circle cx="1.95" cy="-3.38" r=".55"/><circle cx="3.38" cy="-1.95" r=".55"/><circle cx="3.90" cy="-0.00" r=".55"/><circle cx="3.38" cy="1.95" r=".55"/><circle cx="1.95" cy="3.38" r=".55"/><circle cx="0.00" cy="3.90" r=".55"/><circle cx="-1.95" cy="3.38" r=".55"/><circle cx="-3.38" cy="1.95" r=".55"/><circle cx="-3.90" cy="0.00" r=".55"/><circle cx="-3.38" cy="-1.95" r=".55"/><circle cx="-1.95" cy="-3.38" r=".55"/></g></g>
+          <text class="arc bot" id="sealbottext" dx="7"><textPath href="#sealbot" startOffset="50%" text-anchor="middle">EU-DRONE-PILOOT</textPath></text>
           <circle cx="19.8" cy="90.4" r="1.7" fill="#E7C877"/><circle cx="120.2" cy="90.4" r="1.7" fill="#E7C877"/>
-          <text class="big" x="70" y="76" text-anchor="middle">A1/A3</text>
-          <g transform="translate(70 92)"><rect x="-10.5" y="-7" width="21" height="14" rx="1.6" fill="#003399" stroke="url(#sealgold)" stroke-width=".8"/><g fill="#FFCC00"><circle cx="0.00" cy="-4.20" r=".75"/><circle cx="2.10" cy="-3.64" r=".75"/><circle cx="3.64" cy="-2.10" r=".75"/><circle cx="4.20" cy="-0.00" r=".75"/><circle cx="3.64" cy="2.10" r=".75"/><circle cx="2.10" cy="3.64" r=".75"/><circle cx="0.00" cy="4.20" r=".75"/><circle cx="-2.10" cy="3.64" r=".75"/><circle cx="-3.64" cy="2.10" r=".75"/><circle cx="-4.20" cy="0.00" r=".75"/><circle cx="-3.64" cy="-2.10" r=".75"/><circle cx="-2.10" cy="-3.64" r=".75"/></g></g>
+          <text class="big" x="70" y="79" text-anchor="middle">A1/A3</text>
+          
         </svg>
       </a>
     </div>
@@ -533,6 +534,20 @@ if (IMAGES.logo) {
   b.appendChild(im);
 }
 
+
+function placeSealFlag(){
+  var t = document.getElementById("sealbottext"), f = document.getElementById("sealflag");
+  if (!t || !f || !t.getNumberOfChars || !t.getNumberOfChars()) return;
+  try {
+    var p = t.getStartPositionOfChar(0), a = t.getRotationOfChar(0) * Math.PI / 180;
+    var x = p.x - Math.cos(a) * 10 + Math.sin(a) * 3.2, y = p.y - Math.sin(a) * 10 - Math.cos(a) * 3.2;
+    f.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+  } catch (e) {}
+}
+placeSealFlag();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSealFlag);
+document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".lang")) setTimeout(placeSealFlag, 50); });
+window.addEventListener("load", function(){ setTimeout(placeSealFlag, 100); });
 var views = ["home","diensten","portfolio","over","contact"];
 function show(){
   var h = (location.hash || "#home").slice(1);
